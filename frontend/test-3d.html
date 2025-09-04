@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Background Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .floating-icon {
+            position: absolute;
+            animation: float 8s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+            border-radius: 50%;
+            animation: particle-float 12s linear infinite;
+            opacity: 0.8;
+            z-index: 1;
+        }
+        
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg) scale(1); 
+                opacity: 0.8;
+            }
+            25% { 
+                transform: translateY(-20px) rotate(90deg) scale(1.1); 
+                opacity: 1;
+            }
+            50% { 
+                transform: translateY(-30px) rotate(180deg) scale(1.05); 
+                opacity: 0.9;
+            }
+            75% { 
+                transform: translateY(-20px) rotate(270deg) scale(1.1); 
+                opacity: 1;
+            }
+        }
+        
+        @keyframes particle-float {
+            0% {
+                transform: translateY(0px) translateX(0px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-120px) translateX(60px);
+                opacity: 0;
+            }
+        }
+        
+        .animate-pulse {
+            animation: enhanced-pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes enhanced-pulse {
+            0%, 100% { 
+                opacity: 0.4;
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 0.7;
+                transform: scale(1.05);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="fixed inset-0 overflow-hidden" style="z-index: -1; border: 2px solid red;">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0">
+            <div class="absolute top-20 left-20 w-72 h-72 bg-blue-500/40 rounded-full blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-20 right-20 w-96 h-96 bg-purple-500/40 rounded-full blur-3xl animate-pulse delay-1000"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-indigo-500/30 rounded-full blur-3xl animate-pulse delay-500"></div>
+            <div class="absolute top-40 right-40 w-64 h-64 bg-green-500/35 rounded-full blur-3xl animate-pulse delay-1500"></div>
+            <div class="absolute bottom-40 left-40 w-56 h-56 bg-pink-500/35 rounded-full blur-3xl animate-pulse delay-2000"></div>
+            <div class="absolute top-10 right-1/3 w-48 h-48 bg-yellow-500/30 rounded-full blur-3xl animate-pulse delay-2500"></div>
+        </div>
+        
+        <!-- Floating Medical Icons -->
+        <div class="absolute inset-0 pointer-events-none">
+            <!-- Medical Cross -->
+            <div class="floating-icon" style="top: 15%; left: 10%; animation-delay: 0s;">
+                <div class="w-20 h-20 text-blue-500 flex items-center justify-center">
+                    <div class="relative">
+                        <div class="w-10 h-2 bg-blue-500 rounded-full shadow-lg"></div>
+                        <div class="w-2 h-10 bg-blue-500 rounded-full absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 shadow-lg"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Heart -->
+            <div class="floating-icon" style="top: 25%; right: 15%; animation-delay: 1s;">
+                <div class="w-16 h-16 text-purple-500 flex items-center justify-center">
+                    <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- Checkmark -->
+            <div class="floating-icon" style="bottom: 30%; left: 20%; animation-delay: 2s;">
+                <div class="w-16 h-16 text-green-500 flex items-center justify-center">
+                    <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- Shield -->
+            <div class="floating-icon" style="top: 35%; left: 60%; animation-delay: 3s;">
+                <div class="w-20 h-20 text-orange-500 flex items-center justify-center">
+                    <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- Pulse Line -->
+            <div class="floating-icon" style="bottom: 25%; right: 25%; animation-delay: 4s;">
+                <div class="w-24 h-10 text-pink-500 flex items-center justify-center">
+                    <div class="flex space-x-2">
+                        <div class="w-2 h-8 bg-pink-500 rounded-full animate-pulse shadow-lg"></div>
+                        <div class="w-2 h-10 bg-pink-500 rounded-full animate-pulse delay-100 shadow-lg"></div>
+                        <div class="w-2 h-6 bg-pink-500 rounded-full animate-pulse delay-200 shadow-lg"></div>
+                        <div class="w-2 h-8 bg-pink-500 rounded-full animate-pulse delay-300 shadow-lg"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Star -->
+            <div class="floating-icon" style="top: 60%; left: 25%; animation-delay: 5s;">
+                <div class="w-16 h-16 text-yellow-500 flex items-center justify-center">
+                    <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- DNA Helix -->
+            <div class="floating-icon" style="top: 70%; right: 10%; animation-delay: 6s;">
+                <div class="w-16 h-20 text-cyan-500 flex items-center justify-center">
+                    <div class="flex space-x-1">
+                        <div class="w-1 h-4 bg-cyan-500 rounded-full animate-pulse"></div>
+                        <div class="w-1 h-6 bg-cyan-500 rounded-full animate-pulse delay-200"></div>
+                        <div class="w-1 h-4 bg-cyan-500 rounded-full animate-pulse delay-400"></div>
+                        <div class="w-1 h-6 bg-cyan-500 rounded-full animate-pulse delay-600"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Moving Particles -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="particle" style="top: 20%; left: 30%; animation-delay: 0s;"></div>
+            <div class="particle" style="top: 40%; left: 70%; animation-delay: 1s;"></div>
+            <div class="particle" style="top: 60%; left: 20%; animation-delay: 2s;"></div>
+            <div class="particle" style="top: 80%; left: 80%; animation-delay: 3s;"></div>
+            <div class="particle" style="top: 30%; left: 90%; animation-delay: 4s;"></div>
+            <div class="particle" style="top: 70%; left: 10%; animation-delay: 5s;"></div>
+            <div class="particle" style="top: 50%; left: 50%; animation-delay: 6s;"></div>
+            <div class="particle" style="top: 15%; left: 80%; animation-delay: 7s;"></div>
+        </div>
+        
+        <!-- Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-50/40 via-white/20 to-purple-50/40"></div>
+    </div>
+    
+    <!-- Test Content -->
+    <div class="relative z-10 min-h-screen bg-white/80 backdrop-blur-sm">
+        <div class="container mx-auto px-6 py-12">
+            <h1 class="text-4xl font-bold text-gray-900 mb-8">🎨 3D Background Test</h1>
+            <p class="text-lg text-gray-600 mb-6">You should see floating medical symbols and animated background elements behind this content.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white/60 backdrop-blur-sm rounded-xl p-6 border border-gray-200/50">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Medical Cross</h3>
+                    <p class="text-gray-600">Blue medical cross floating on the left side</p>
+                </div>
+                
+                <div class="bg-white/60 backdrop-blur-sm rounded-xl p-6 border border-gray-200/50">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Heart Symbol</h3>
+                    <p class="text-gray-600">Purple heart floating on the right side</p>
+                </div>
+                
+                <div class="bg-white/60 backdrop-blur-sm rounded-xl p-6 border border-gray-200/50">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Checkmark</h3>
+                    <p class="text-gray-600">Green checkmark floating on the bottom left</p>
+                </div>
+                
+                <div class="bg-white/60 backdrop-blur-sm rounded-xl p-6 border border-gray-200/50">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Shield</h3>
+                    <p class="text-gray-600">Orange shield floating in the center area</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

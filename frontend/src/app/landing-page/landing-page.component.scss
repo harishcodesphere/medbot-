@@ -1,0 +1,454 @@
+// Landing Page Specific Styles
+
+// 3D Perspective Wrapper
+#wrapper {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+#content {
+  transform-style: preserve-3d;
+}
+
+.sections {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+// Logo Animation Styles
+.logo-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(-50px) scale(0) rotate(-180deg);
+  transition: all 0.15s ease;
+  
+  &:hover {
+    color: #3b82f6; // Professional blue instead of cyan
+    transform: translateY(-2px) scale(1.05); // Subtle lift instead of dramatic
+    text-shadow: none; // Remove glow effect
+  }
+}
+
+// GSAP Animation Classes
+.title-word {
+  opacity: 0;
+  transform: translateY(100px) rotateX(-90deg);
+  transform-origin: 50% 50% -100px;
+}
+
+// Creative Elements
+.creative-dot {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  background: linear-gradient(135deg, #f59e0b, #ec4899);
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.6);
+  animation: pulse-glow 1s ease-in-out infinite;
+}
+
+.creative-exclamation {
+  display: inline-block;
+  width: 0.4em;
+  height: 0.8em;
+  background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+  border-radius: 0.2em;
+  box-shadow: 0 0 25px rgba(139, 92, 246, 0.7);
+  animation: float-glow 1.5s ease-in-out infinite;
+}
+
+.creative-element {
+  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.3));
+  transition: all 0.15s ease;
+  
+  // Automatic animation
+  animation: floatElement 2s ease-in-out infinite;
+  
+  &:hover {
+    filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.6));
+    transform: scale(1.2);
+  }
+}
+
+.text-particle {
+  font-weight: bold;
+  text-shadow: 0 0 10px currentColor;
+  transition: all 0.15s ease;
+  
+  // Automatic animation
+  animation: floatText 1.5s ease-in-out infinite;
+  
+  &:hover {
+    text-shadow: 0 0 20px currentColor;
+    transform: scale(1.3);
+  }
+}
+
+.feature-card {
+  opacity: 0;
+  transform: translateY(80px) scale(0.9) rotateY(-15deg);
+}
+
+.hero-subtitle {
+  opacity: 0;
+  transform: translateY(60px) scale(0.8);
+}
+
+.hero-buttons {
+  opacity: 0;
+  transform: translateY(40px) scale(0.95);
+}
+
+.secondary-buttons {
+  opacity: 0;
+  transform: translateY(30px) scale(0.9);
+}
+
+.trust-indicators {
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+}
+
+.feature-cards {
+  animation: staggerIn 0.4s ease-out;
+  
+  > * {
+    animation-delay: calc(var(--index) * 0.1s);
+  }
+}
+
+.cta-buttons {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.trust-indicators {
+  animation: fadeInUp 0.7s ease-out;
+}
+
+.medical-scene {
+  animation: float 3s ease-in-out infinite;
+}
+
+.floating-shapes {
+  animation: float-slow 4s ease-in-out infinite;
+  
+  &:nth-child(2) {
+    animation-delay: 0.5s;
+  }
+  
+  &:nth-child(3) {
+    animation-delay: 1s;
+  }
+  
+  &:nth-child(4) {
+    animation-delay: 1.5s;
+  }
+}
+
+.medical-icons {
+  animation: bounce 1s ease-in-out infinite;
+  
+  &:nth-child(2) {
+    animation-delay: 0.25s;
+  }
+  
+  &:nth-child(3) {
+    animation-delay: 0.5s;
+  }
+}
+
+.data-particles {
+  animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+  
+  &:nth-child(2) {
+    animation-delay: 0.25s;
+  }
+  
+  &:nth-child(3) {
+    animation-delay: 0.5s;
+  }
+  
+  &:nth-child(4) {
+    animation-delay: 0.75s;
+  }
+}
+
+// 3D Medical Scene Enhancements
+.medical-scene {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  
+  .hospital-building {
+    transform: rotateX(5deg) rotateY(-2deg);
+    transition: transform 0.15s ease;
+    
+    &:hover {
+      transform: rotateX(0deg) rotateY(0deg) scale(1.02);
+    }
+  }
+  
+  .doctor-figure, .nurse-figure {
+    transform: translateZ(20px);
+    transition: transform 0.15s ease;
+    
+    &:hover {
+      transform: translateZ(30px) scale(1.1);
+    }
+  }
+  
+  .medical-equipment {
+    transform: translateZ(10px);
+    transition: transform 0.15s ease;
+    
+    &:hover {
+      transform: translateZ(20px) scale(1.05);
+    }
+  }
+  
+  .ai-hologram {
+    animation: pulse 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(147, 51, 234, 0.5));
+  }
+  
+  .floating-icons {
+    animation: float 4s ease-in-out infinite;
+    
+    &:nth-child(1) { animation-delay: 0s; }
+    &:nth-child(2) { animation-delay: 0.5s; }
+    &:nth-child(3) { animation-delay: 1s; }
+  }
+  
+  .connection-lines {
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+}
+
+// Enhanced 3D Effects
+.bg-grid-pattern {
+  background-image: 
+    linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: gridMove 10s linear infinite;
+}
+
+// Additional Animations
+@keyframes gridMove {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(50px, 50px); }
+}
+
+@keyframes glow {
+  0% { opacity: 0.3; filter: blur(1px); }
+  100% { opacity: 0.6; filter: blur(0px); }
+}
+
+@keyframes pulse {
+  0%, 100% { 
+    transform: scale(1); 
+    opacity: 0.8;
+  }
+  50% { 
+    transform: scale(1.05); 
+    opacity: 1;
+  }
+}
+
+// Button Styles
+.cta-button {
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:hover {
+    transform: scale(1.05);
+  }
+  
+  &.primary {
+    background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+    
+    &:hover {
+      background: linear-gradient(135deg, #2563eb 0%, #0891b2 100%);
+      box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.25);
+    }
+  }
+  
+  &.secondary {
+    background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+    
+    &:hover {
+      background: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
+      box-shadow: 0 20px 25px -5px rgba(139, 92, 246, 0.25);
+    }
+  }
+  
+  &.outline {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// Feature Cards
+.feature-card {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(20px);
+  
+  &:hover {
+    transform: scale(1.05) translateY(-8px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+}
+
+// System Access Links
+.system-links {
+  a {
+    transition: all 0.1s ease;
+    
+    &:hover {
+      transform: translateY(-1px);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+  }
+}
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes staggerIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { 
+    transform: translateY(0px); 
+  }
+  50% { 
+    transform: translateY(-20px); 
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% { 
+    transform: translateY(0px); 
+  }
+  50% { 
+    transform: translateY(-15px); 
+  }
+}
+
+@keyframes bounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -8px, 0);
+  }
+  70% {
+    transform: translate3d(0, -4px, 0);
+  }
+  90% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.6);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.9);
+    transform: scale(1.1);
+  }
+}
+
+@keyframes float-glow {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.7);
+    transform: translateY(0);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(139, 92, 246, 1);
+    transform: translateY(-5px);
+  }
+}
+
+// Floating element animations
+@keyframes floatElement {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(180deg);
+  }
+}
+
+@keyframes floatText {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.1);
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .landing-page {
+    .hero-section {
+      padding: 2rem 1rem;
+    }
+    
+    .feature-cards {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    
+    .cta-buttons {
+      flex-direction: column;
+      gap: 1rem;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .landing-page {
+    .medical-scene {
+      width: 100%;
+      max-width: 320px;
+      height: 320px;
+    }
+    
+    .trust-indicators {
+      flex-direction: column;
+      gap: 1rem;
+    }
+  }
+}
